@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Wasia ❤️</title>
+<meta name="description" content="This is from your Miyaa jii ❤️">
+<meta name="author" content="Miyaa jii">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ff6a88,#ff99ac);
+  font-family: 'Segoe UI', sans-serif;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+.container{max-width:400px;position:relative;}
+
+/* Buttons */
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:white;
+  color:#ff3377;
+  cursor:pointer;
+  font-size:16px;
+  margin-top:10px;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.1);
+}
+
+/* Heart animation */
+.heart{
+  font-size:90px;
+  cursor:pointer;
+  animation:beat 1s infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+}
+.hidden{display:none}
+
+/* Loader */
+.loader{
+  border:6px solid rgba(255,255,255,0.3);
+  border-top:6px solid white;
+  border-radius:50%;
+  width:50px;
+  height:50px;
+  animation:spin 1s linear infinite;
+  margin:20px auto;
+}
+@keyframes spin{
+  0%{transform:rotate(0)}
+  100%{transform:rotate(360deg);}
+}
+
+/* Compliment cards */
+.card{
+  background: rgba(255,255,255,0.2);
+  margin:10px 0;
+  padding:10px;
+  border-radius:10px;
+  opacity:0;
+  transition:opacity 1s;
+}
+
+/* Love meter */
+.meter{
+  width:100%;
+  background:rgba(255,255,255,0.3);
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.fill{
+  width:0%;
+  height:18px;
+  background:white;
+  animation:fill 5s forwards;
+}
+@keyframes fill{
+  to{width:100%}
+}
+
+/* Confetti */
+.confetti-piece{
+  position:absolute;
+  width:10px;
+  height:10px;
+  opacity:0.8;
+  animation:confetti-fall linear forwards;
+}
+@keyframes confetti-fall{
+  0%{top:-10px; transform:rotate(0deg);}
+  100%{top:100%; transform:rotate(360deg);}
+}
+
+/* Floating hearts */
+.heart-float{
+  position:absolute;
+  font-size:20px;
+  animation:heart-float 3s linear forwards;
+}
+@keyframes heart-float{
+  0%{bottom:0; opacity:1;}
+  100%{bottom:100%; opacity:0;}
+}
+
+/* Paper style letter */
+.paper{
+  background:rgba(255,255,255,0.95);
+  color:#000;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+  font-family:'Georgia', serif;
+  text-align:left;
+  max-width:350px;
+  margin:0 auto;
+  opacity:0;
+  transition:opacity 2s;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- STEP 1: Start -->
+<div id="step1">
+  <h2>Hey Wasia ❤️</h2>
+  <p>Tap the heart</p>
+  <div class="heart" onclick="startStage1()">❤️</div>
+</div>
+
+<!-- STEP 2: Mini-game 1 (tap hearts) -->
+<div id="stage2" class="hidden">
+  <p>Catch 3 hearts 💖</p>
+  <div id="hearts-game"></div>
+  <p><button onclick="nextStage('stage3')">Next</button></p>
+</div>
+
+<!-- STEP 3: Multi-stage scan -->
+<div id="stage3" class="hidden">
+  <p>Scanning your smile 😊</p>
+  <div class="loader"></div>
+  <p><button onclick="nextStage('stage4')">Next</button></p>
+</div>
+
+<div id="stage4" class="hidden">
+  <p>Scanning your eyes 👀</p>
+  <div class="loader"></div>
+  <p><button onclick="nextStage('stage5')">Next</button></p>
+</div>
+
+<div id="stage5" class="hidden">
+  <p>Scanning your heart 🫀</p>
+  <div class="loader"></div>
+  <p><button onclick="nextStage('stage6')">Next</button></p>
+</div>
+
+<!-- STEP 6: Compliments + gifts -->
+<div id="stage6" class="hidden">
+  <div class="card">You make me so happy 🥰</div>
+  <div class="card">Your smile is magic ✨</div>
+  <div class="card">Lucky me to have you 😍</div>
+  <div class="card">Your laughter is my favorite melody 🎶</div>
+  <p><button onclick="nextStage('stage7')">Next</button></p>
+</div>
+
+<!-- STEP 7: Love meter -->
+<div id="stage7" class="hidden">
+  <h3>Love Meter 💖</h3>
+  <div class="meter"><div class="fill"></div></div>
+  <p>Level: 100% Unlimited ❤️</p>
+  <p><button onclick="nextStage('stage8')">Next</button></p>
+</div>
+
+<!-- STEP 8: Mini-game 2 (catch gifts) -->
+<div id="stage8" class="hidden">
+  <p>Tap falling gifts 🎁</p>
+  <div id="gifts-game"></div>
+  <p><button onclick="nextStage('stage9')">Next</button></p>
+</div>
+
+<!-- STEP 9: Confetti + hearts -->
+<div id="stage9" class="hidden">
+  <p>Celebrating our love! 🥳</p>
+  <p><button onclick="nextStage('stage10')">Next</button></p>
+</div>
+
+<!-- STEP 10: Final paper-style letter -->
+<div id="stage10" class="hidden paper">
+  <p>My dearest Wasia ❤️,</p>
+  <p>Every moment with you is a treasure.  
+Your smile lights up my darkest days.  
+Your laughter is my favorite melody.  
+Being with you makes my heart feel at home.</p>
+  <p>I love you more than words can ever describe.  
+You are my peace, my joy, my everything.</p>
+  <p>Forever yours,<br>— Miyaa jii 🥹🫀</p>
+</div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2b7c3b77c5.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Start Stage 1
+function startStage1(){
+  document.getElementById("step1").classList.add("hidden");
+  document.getElementById("music").play();
+  document.getElementById("stage2").classList.remove("hidden");
+  startMiniGame1();
+}
+
+// Next stage
+function nextStage(stageId){
+  const stages = document.querySelectorAll("[id^='stage']");
+  stages.forEach(s=>s.classList.add("hidden"));
+  document.getElementById(stageId).classList.remove("hidden");
+  if(stageId==='stage9'){startConfetti(); startHearts();}
+}
+
+// Mini-game 1: tap hearts
+function startMiniGame1(){
+  const container = document.getElementById("hearts-game");
+  for(let i=0;i<3;i++){
+    const h = document.createElement("div");
+    h.innerText="❤️";
+    h.style.fontSize="40px";
+    h.style.margin="10px";
+    h.style.display="inline-block";
+    h.style.cursor="pointer";
+    h.onclick=()=>{h.style.transform="scale(1.5)"; setTimeout(()=>h.remove(),300)};
+    container.appendChild(h);
+  }
+}
+
+// Mini-game 2: catch gifts
+function startMiniGame2(){
+  const container = document.getElementById("gifts-game");
+  for(let i=0;i<5;i++){
+    const g = document.createElement("div");
+    g.innerText="🎁";
+    g.style.fontSize="30px";
+    g.style.position="absolute";
+    g.style.left=Math.random()*300+"px";
+    g.style.top="-50px";
+    g.style.cursor="pointer";
+    g.onclick=()=>{g.remove();};
+    container.appendChild(g);
+    let top= -50;
+    const fall = setInterval(()=>{
+      top+=5;
+      g.style.top=top+"px";
+      if(top>350) clearInterval(fall);
+    },50);
+  }
+}
+
+// Confetti
+function startConfetti(){
+  for(let i=0;i<50;i++){
+    const c=document.createElement("div");
+    c.className="confetti-piece";
+    c.style.left=Math.random()*100+"%";
+    c.style.background=["#ff0","#f0f","#0ff","#0f0","#f00"][Math.floor(Math.random()*5)];
+    c.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>{c.remove()},5000);
+  }
+}
+
+// Floating hearts
+function startHearts(){
+  for(let i=0;i<30;i++){
+    setTimeout(()=>{
+      const h = document.createElement("div");
+      h.className="heart-float";
+      h.style.left=Math.random()*90+"%";
+      h.innerText="❤️";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),3000);
+    }, i*300);
+  }
+}
+</script>
+
+</body>
+</html>
